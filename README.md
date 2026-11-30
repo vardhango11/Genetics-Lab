@@ -132,3 +132,12 @@ The distributed genomic association architecture builds upon:
 > **"Exploiting Trusted Execution Environments and Distributed Computation for Genomic Association Tests,"**  
 > *IEEE Journal of Biomedical and Health Informatics*, Vol. 30, No. 2, February 2026.  
 > DOI: [10.1109/JBHI.2025.3562364](https://doi.org/10.1109/JBHI.2025.3562364)
+
+
+---
+
+## Group:
+123cs0011 Ankit Kumar
+123cs0058 G. V. Sai Srivardhan
+123cs0065 S. Harish
+123ec0015 B. Naga Praveen

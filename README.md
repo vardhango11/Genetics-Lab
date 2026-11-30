@@ -11,7 +11,7 @@ Built upon empirical benchmarks executed on an **NVIDIA RTX 2000 Ada Generation*
 ## Repository Structure
 
 ```text
-geneticlabs-/
+geneticlabs/
 ├── frontend/                   # React 19 + TypeScript + Vite 8 interactive web platform
 │   ├── data/                   # Authoritative research artifacts (33 SHA-256 verified files)
 │   ├── docs/                   # Data catalog documentation

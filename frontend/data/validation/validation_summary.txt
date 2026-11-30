@@ -1,0 +1,1 @@
+[Step 01] Toolchain Inspection                     [ BLOCKED ] NVIDIA GPU/driver not detected (laptop mode)

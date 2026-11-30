@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "model": "linear",
+  "device_index": 0,
+  "gpu_name": "NVIDIA RTX 2000 Ada Generation",
+  "compute_capability": "8.9",
+  "sample_count": 2048,
+  "covariate_count": 3,
+  "original_variant_count": 122070,
+  "analyzed_variant_count": 122070,
+  "genotype_bytes_analyzed": 999997440,
+  "chunk_size": 512,
+  "number_of_chunks": 239,
+  "initialization_wall_ms": 24.977,
+  "file_read_wall_ms": 260.285,
+  "h2d_gpu_ms": 97.629,
+  "precomputation_gpu_ms": 34.136,
+  "regression_kernel_gpu_ms": 118.054,
+  "d2h_gpu_ms": 6.408,
+  "serialization_wall_ms": 97.708,
+  "total_wall_ms": 644.409,
+  "successful_variants": 122070,
+  "failed_variants": 0,
+  "status_counts": {
+    "OK": 122070
+  },
+  "measurement_method": "cuda_events_and_chrono"
+}

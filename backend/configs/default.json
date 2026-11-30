@@ -1,0 +1,126 @@
+﻿{
+  "project_metadata": {
+    "title": "Privacy-Aware GPU-Based GWAS Prototype",
+    "description": "GPU-accelerated linear and logistic GWAS with AES-128-GCM confidentiality at rest using conventional CUDA execution",
+    "version": "0.1.0-phase1",
+    "random_seed": 42
+  },
+  "hardware_targets": {
+    "workstation": {
+      "platform": "Linux-x86_64",
+      "os": "Ubuntu 24.04 LTS",
+      "gpu": "NVIDIA RTX 2000 Ada Generation",
+      "cuda_compute_capability": "sm_89",
+      "cuda_toolkit_version": "13.3",
+      "vram_gb": 16.0
+    },
+    "development_laptop": {
+      "platform": "Linux-x86_64",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "gpu": null,
+      "mode": "cpu_orchestration_only"
+    }
+  },
+  "dataset_specifications": {
+    "workload_tiers": {
+      "tier_10mb": {
+        "target_size_bytes": 10000000,
+        "num_samples": 2048,
+        "num_variants": 1221,
+        "actual_bytes": 10002432,
+        "description": "10 MB decimal logical float32 genotype footprint (N=2048, M=1221, 10,002,432 bytes)"
+      },
+      "tier_100mb": {
+        "target_size_bytes": 100000000,
+        "num_samples": 2048,
+        "num_variants": 12207,
+        "actual_bytes": 99999744,
+        "description": "100 MB decimal logical float32 genotype footprint (N=2048, M=12207, 99,999,744 bytes)"
+      },
+      "tier_250mb": {
+        "target_size_bytes": 250000000,
+        "num_samples": 2048,
+        "num_variants": 30518,
+        "actual_bytes": 250003456,
+        "description": "250 MB decimal logical float32 genotype footprint (N=2048, M=30518, 250,003,456 bytes)"
+      },
+      "tier_1gb": {
+        "target_size_bytes": 1000000000,
+        "num_samples": 2048,
+        "num_variants": 122070,
+        "actual_bytes": 999997440,
+        "description": "1 GB decimal logical float32 genotype footprint (N=2048, M=122070, 999,997,440 bytes)"
+      }
+    },
+    "data_representation": {
+      "genotype_dtype": "float32",
+      "genotype_encoding": [0.0, 1.0, 2.0],
+      "orientation": "variant_major",
+      "dimensions_convention": "shape (M variants, N samples)",
+      "phenotype_dtype": "float32",
+      "covariate_dtype": "float32",
+      "missing_value_code": -9.0
+    },
+    "qc_thresholds": {
+      "min_maf": 0.01,
+      "max_missingness_rate": 0.05,
+      "min_genotype_variance": 1e-7
+    }
+  },
+  "statistical_models": {
+    "linear_gwas": {
+      "algorithm": "Frisch-Waugh-Lovell (FWL) orthogonal projection",
+      "covariate_adjustment": "GPU QR decomposition of [1, Xc]",
+      "inference": "two-sided t-test / normal approximation",
+      "p_value_threshold": 5e-8
+    },
+    "logistic_gwas": {
+      "algorithm": "Iteratively Reweighted Least Squares (IRLS / Newton-Raphson)",
+      "linear_solver": "Cholesky factorization (LL^T) of Fisher information matrix",
+      "provisional_settings": {
+        "note": "Tolerance, maximum iterations, and Firth correction status are provisional and to be finalized in Stage 06",
+        "max_iterations": 25,
+        "convergence_tolerance": 1e-5,
+        "sigmoid_clamp_min": -30.0,
+        "sigmoid_clamp_max": 30.0,
+        "firth_correction_enabled": false
+      },
+      "inference": "Wald z-statistic and Wald two-sided p-value",
+      "p_value_threshold": 5e-8
+    }
+  },
+  "gpu_memory_and_streaming": {
+    "target_architecture": "sm_89",
+    "chunking_strategy": "streaming_variant_blocks",
+    "provisional_settings": {
+      "note": "Exact chunk sizes and memory consumption must be empirically measured and adjusted on the workstation",
+      "initial_variant_chunk_size": 1000,
+      "use_pinned_host_memory": true,
+      "async_stream_count": 2
+    }
+  },
+  "confidentiality": {
+    "mode": "AES-128-GCM",
+    "key_size_bits": 128,
+    "nonce_size_bytes": 12,
+    "tag_size_bytes": 16,
+    "key_source": "environment_variable",
+    "key_env_var": "GWAS_MASTER_KEY",
+    "note": "Secret keys are never stored in configuration files or code"
+  },
+  "benchmarks": {
+    "target_duration_seconds": 3600,
+    "warmup_runs": 1,
+    "benchmark_iterations": 3,
+    "track_vram": true,
+    "track_crypto_overhead": true
+  },
+  "paths": {
+    "raw_datasets_dir": "datasets/raw",
+    "encrypted_datasets_dir": "datasets/encrypted",
+    "staged_datasets_dir": "datasets/staged",
+    "results_dir": "results",
+    "figures_dir": "results/figures",
+    "logs_dir": "results/logs"
+  }
+}

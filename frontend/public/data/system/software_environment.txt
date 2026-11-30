@@ -1,0 +1,27 @@
+=== SOFTWARE ENVIRONMENT (gwas-cuda env) ===
+Date: 2026-11-25T17:21:14Z
+
+--- Python ---
+Python 3.11.18
+Path: /home/cse-sdpl/miniconda3/envs/gwas-cuda/bin/python3
+
+--- Key Python Packages ---
+numpy 2.4.6
+scipy 1.17.1
+pandas 3.1.1
+cryptography 50.0.2
+statsmodels 0.15.0
+matplotlib 3.11.2
+pytest 9.2.0
+
+--- NVCC ---
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+
+--- CMake ---
+cmake version 3.31.8
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).

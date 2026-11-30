@@ -1,0 +1,23 @@
+{
+  "tier_id": "10mb",
+  "target_size_bytes": 10000000,
+  "target_size_mb": 10.0,
+  "num_samples": 2048,
+  "expected_variant_count": 1221,
+  "actual_genotype_bytes": 10002432,
+  "random_seed": 42,
+  "dataset_dir": "datasets/synthetic_10mb",
+  "preprocessed_dir": "datasets/synthetic_10mb_preprocessed",
+  "enabled_models": [
+    "linear",
+    "logistic"
+  ],
+  "genotype_chunk_size": 512,
+  "warmup_runs": 1,
+  "measured_repetitions": 3,
+  "concordance_check": true,
+  "crypto_benchmark": true,
+  "privacy_workflow": true,
+  "estimated_disk_bytes": 45000000,
+  "description": "10 MB decimal baseline workload (N=2048, M=1221, 10,002,432 bytes)"
+}

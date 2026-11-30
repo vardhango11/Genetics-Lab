@@ -1,0 +1,214 @@
+{
+  "experiment_name": "30-Minute Sustained GPU GWAS & Hardware Telemetry",
+  "protocol": "Continuous execution of rotating large-scale GWAS workloads (50GB, 10GB, N=16k, M=1M) for >= 1800 s on NVIDIA RTX 2000 Ada with automated nvidia-smi hardware telemetry sampled every 5.0 s",
+  "target_duration_s": 1800.0,
+  "actual_duration_s": 1817.15,
+  "actual_duration_min": 30.29,
+  "total_workloads_executed": 15,
+  "total_variants_processed": 57373049,
+  "total_observations_evaluated": 117500004352,
+  "timeseries_data_status": {
+    "timeseries_file_available": false,
+    "original_timeseries_path": "results/experiments/sustained_30min/telemetry_timeseries.csv",
+    "reason_unavailable": "Raw per-5-second timestamped sensor CSV was part of large experimental outputs deleted prior to workstation archiving due to storage constraints.",
+    "samples_recorded_during_run": 360,
+    "sampling_interval_s": 5.0
+  },
+  "aggregate_hardware_telemetry": {
+    "gpu_name": "NVIDIA RTX 2000 Ada Generation",
+    "gpu_utilization_pct": {
+      "min": null,
+      "median": 41.0,
+      "mean": 49.0,
+      "max": 93.0,
+      "notes": "Sustained high compute utilization during active CUDA kernels"
+    },
+    "gpu_temperature_celsius": {
+      "min": 34.0,
+      "median": null,
+      "mean": 50.2,
+      "max": 69.0,
+      "throttling_threshold_celsius": 85.0,
+      "thermal_headroom_celsius": 16.0
+    },
+    "gpu_power_draw_watts": {
+      "min": 8.27,
+      "median": null,
+      "mean": 28.86,
+      "max": 52.7,
+      "hardware_tdp_limit_watts": 70.0
+    },
+    "gpu_graphics_clock_mhz": {
+      "baseline": 210,
+      "peak_min": 2505,
+      "peak_max": 2535,
+      "notes": "Full boost clock engagement during CUDA computation"
+    },
+    "gpu_vram_allocation_mib": {
+      "min": 612.0,
+      "median": 734.0,
+      "max": 854.0,
+      "vram_total_mib": 16380.0,
+      "free_headroom_pct": 94.78,
+      "memory_leak_detected": false
+    },
+    "execution_health": {
+      "workload_failures": 0,
+      "workload_success_rate_pct": 100.0,
+      "zero_throttling_verified_by_log": true,
+      "zero_memory_leak_verified_by_log": true
+    }
+  },
+  "workload_execution_sequence": [
+    {
+      "id": 1,
+      "workload_name": "10GB_LINEAR_REP1",
+      "wall_time_s": 7.15,
+      "kernel_time_ms": 1215.37,
+      "throughput_vps": 1004387.1,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 2,
+      "workload_name": "10GB_LINEAR_REP2",
+      "wall_time_s": 6.62,
+      "kernel_time_ms": 1200.37,
+      "throughput_vps": 1016938.1,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 3,
+      "workload_name": "10GB_LINEAR_REP3",
+      "wall_time_s": 6.48,
+      "kernel_time_ms": 1207.03,
+      "throughput_vps": 1011332.0,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 4,
+      "workload_name": "10GB_LOGISTIC_REP1",
+      "wall_time_s": 38.38,
+      "kernel_time_ms": 32825.03,
+      "throughput_vps": 37188.2,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 5,
+      "workload_name": "10GB_LOGISTIC_REP2",
+      "wall_time_s": 38.56,
+      "kernel_time_ms": 32952.81,
+      "throughput_vps": 37044.0,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 6,
+      "workload_name": "10GB_LOGISTIC_REP3",
+      "wall_time_s": 38.54,
+      "kernel_time_ms": 33083.2,
+      "throughput_vps": 36898.0,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    },
+    {
+      "id": 7,
+      "workload_name": "50GB_LINEAR_REP1",
+      "wall_time_s": 33.47,
+      "kernel_time_ms": 6010.6,
+      "throughput_vps": 1015458.4,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 8,
+      "workload_name": "50GB_LINEAR_REP2",
+      "wall_time_s": 31.13,
+      "kernel_time_ms": 6027.4,
+      "throughput_vps": 1012627.5,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 9,
+      "workload_name": "50GB_LINEAR_REP3",
+      "wall_time_s": 31.52,
+      "kernel_time_ms": 6050.79,
+      "throughput_vps": 1008713.6,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 10,
+      "workload_name": "50GB_LOGISTIC_REP1",
+      "wall_time_s": 170.65,
+      "kernel_time_ms": 143057.12,
+      "throughput_vps": 42664.9,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 11,
+      "workload_name": "50GB_LOGISTIC_REP2",
+      "wall_time_s": 170.83,
+      "kernel_time_ms": 143711.27,
+      "throughput_vps": 42470.7,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 12,
+      "workload_name": "50GB_LOGISTIC_REP3",
+      "wall_time_s": 171.42,
+      "kernel_time_ms": 143709.19,
+      "throughput_vps": 42471.3,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 13,
+      "workload_name": "SUSTAINED_CYCLE1_50GB_LOGISTIC",
+      "wall_time_s": 170.5,
+      "kernel_time_ms": 143374.92,
+      "throughput_vps": 42570.0,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 14,
+      "workload_name": "SUSTAINED_CYCLE2_50GB_LINEAR",
+      "wall_time_s": 31.71,
+      "kernel_time_ms": 6094.99,
+      "throughput_vps": 1001398.0,
+      "dataset_size_gb": 50.0,
+      "variants": 6103516,
+      "samples": 2048
+    },
+    {
+      "id": 15,
+      "workload_name": "SUSTAINED_CYCLE3_10GB_LOGISTIC",
+      "wall_time_s": 43.78,
+      "kernel_time_ms": 32834.08,
+      "throughput_vps": 37177.0,
+      "dataset_size_gb": 10.0,
+      "variants": 1220703,
+      "samples": 2048
+    }
+  ]
+}

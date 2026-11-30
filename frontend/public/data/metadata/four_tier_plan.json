@@ -1,0 +1,128 @@
+{
+  "plan_metadata": {
+    "title": "Four-Tier GWAS Scaling Experiment Plan",
+    "description": "Workload dimensioning, execution parameters, quality control thresholds, and correctness gates for four-tier GPU GWAS benchmarking",
+    "version": "1.0",
+    "target_platform": {
+      "os": "Ubuntu 24.04 LTS",
+      "gpu": "NVIDIA RTX 2000 Ada Generation",
+      "cuda_compute_capability": "sm_89",
+      "cuda_toolkit": "13.3",
+      "vram_gb": 16.0
+    },
+    "development_platform": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "mode": "host_orchestration_only"
+    }
+  },
+  "global_defaults": {
+    "sample_count": 2048,
+    "random_seed": 42,
+    "bytes_per_dosage": 4,
+    "genotype_dtype": "float32",
+    "num_continuous_covariates": 2,
+    "num_binary_covariates": 1,
+    "total_covariates": 3,
+    "num_causal_variants": 5,
+    "qc_thresholds": {
+      "min_maf": 0.01,
+      "min_call_rate": 0.98,
+      "min_variance": 1e-08
+    },
+    "warmup_runs": 1,
+    "measured_repetitions": 3,
+    "disk_safety_reserve_bytes": 1073741824,
+    "concordance_samples": 50,
+    "crypto_chunk_size_bytes": 4194304
+  },
+  "tiers": {
+    "10mb": {
+      "tier_id": "10mb",
+      "target_size_bytes": 10000000,
+      "target_size_mb": 10.0,
+      "num_samples": 2048,
+      "expected_variant_count": 1221,
+      "actual_genotype_bytes": 10002432,
+      "random_seed": 42,
+      "dataset_dir": "datasets/synthetic_10mb",
+      "preprocessed_dir": "datasets/synthetic_10mb_preprocessed",
+      "enabled_models": ["linear", "logistic"],
+      "genotype_chunk_size": 512,
+      "warmup_runs": 1,
+      "measured_repetitions": 3,
+      "concordance_check": true,
+      "crypto_benchmark": true,
+      "privacy_workflow": true,
+      "estimated_disk_bytes": 45000000,
+      "description": "10 MB decimal baseline workload (N=2048, M=1221, 10,002,432 bytes)"
+    },
+    "100mb": {
+      "tier_id": "100mb",
+      "target_size_bytes": 100000000,
+      "target_size_mb": 100.0,
+      "num_samples": 2048,
+      "expected_variant_count": 12207,
+      "actual_genotype_bytes": 99999744,
+      "random_seed": 42,
+      "dataset_dir": "datasets/synthetic_100mb",
+      "preprocessed_dir": "datasets/synthetic_100mb_preprocessed",
+      "enabled_models": ["linear", "logistic"],
+      "genotype_chunk_size": 1000,
+      "warmup_runs": 1,
+      "measured_repetitions": 3,
+      "concordance_check": true,
+      "crypto_benchmark": true,
+      "privacy_workflow": true,
+      "estimated_disk_bytes": 400000000,
+      "description": "100 MB decimal medium workload (N=2048, M=12207, 99,999,744 bytes)"
+    },
+    "250mb": {
+      "tier_id": "250mb",
+      "target_size_bytes": 250000000,
+      "target_size_mb": 250.0,
+      "num_samples": 2048,
+      "expected_variant_count": 30518,
+      "actual_genotype_bytes": 250003456,
+      "random_seed": 42,
+      "dataset_dir": "datasets/synthetic_250mb",
+      "preprocessed_dir": "datasets/synthetic_250mb_preprocessed",
+      "enabled_models": ["linear", "logistic"],
+      "genotype_chunk_size": 2000,
+      "warmup_runs": 1,
+      "measured_repetitions": 3,
+      "concordance_check": true,
+      "crypto_benchmark": true,
+      "privacy_workflow": false,
+      "estimated_disk_bytes": 950000000,
+      "description": "250 MB decimal large workload (N=2048, M=30518, 250,003,456 bytes)"
+    },
+    "1gb": {
+      "tier_id": "1gb",
+      "target_size_bytes": 1000000000,
+      "target_size_mb": 1000.0,
+      "num_samples": 2048,
+      "expected_variant_count": 122070,
+      "actual_genotype_bytes": 999997440,
+      "random_seed": 42,
+      "dataset_dir": "datasets/synthetic_1gb",
+      "preprocessed_dir": "datasets/synthetic_1gb_preprocessed",
+      "enabled_models": ["linear", "logistic"],
+      "genotype_chunk_size": 5000,
+      "warmup_runs": 1,
+      "measured_repetitions": 3,
+      "concordance_check": true,
+      "crypto_benchmark": true,
+      "privacy_workflow": false,
+      "estimated_disk_bytes": 3800000000,
+      "description": "1 GB decimal stress workload (N=2048, M=122070, 999,997,440 bytes)"
+    }
+  },
+  "execution_policy": {
+    "order": ["10mb", "100mb", "250mb", "1gb"],
+    "require_confirmation_for_large_runs": true,
+    "large_tiers": ["100mb", "250mb", "1gb"],
+    "baseline_tier": "10mb",
+    "stop_on_gate_failure": true,
+    "cumulative_gpu_target_seconds": 3600
+  }
+}

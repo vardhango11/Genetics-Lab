@@ -1,0 +1,96 @@
+{
+  "preprocessing_timestamp": "2026-11-20T10:26:13Z",
+  "input_dataset_reference": {
+    "relative_path": "../synthetic_10mb",
+    "dataset_identifier": "synthetic_n2048_m1221_s42",
+    "original_sample_count": 2048,
+    "original_variant_count": 1221,
+    "original_genotypes_binary": "genotypes.bin"
+  },
+  "quality_control_summary": {
+    "retained_variant_count": 1221,
+    "removed_variant_count": 0,
+    "retention_rate": 1.0,
+    "qc_thresholds": {
+      "min_maf": 0.01,
+      "min_call_rate": 0.98,
+      "min_variance": 1e-08
+    },
+    "rejection_counts_by_reason": {
+      "NO_VALID_CALLS": 0,
+      "INVALID_DOSAGE": 0,
+      "LOW_CALL_RATE": 0,
+      "MONOMORPHIC": 0,
+      "LOW_MAF": 0,
+      "LOW_VARIANCE": 0
+    },
+    "missingness_policy": "Retain variants with call rate >= min_call_rate",
+    "imputation_strategy": "mean_dosage_observed_calls",
+    "total_imputed_entries": 0,
+    "causal_variants_summary": {
+      "rs00000334": {
+        "variant_index": 333,
+        "passed_qc": true,
+        "maf": 0.367188,
+        "rejection_reasons": ""
+      },
+      "rs00000526": {
+        "variant_index": 525,
+        "passed_qc": true,
+        "maf": 0.212158,
+        "rejection_reasons": ""
+      },
+      "rs00000663": {
+        "variant_index": 662,
+        "passed_qc": true,
+        "maf": 0.071533,
+        "rejection_reasons": ""
+      },
+      "rs00000830": {
+        "variant_index": 829,
+        "passed_qc": true,
+        "maf": 0.055176,
+        "rejection_reasons": ""
+      },
+      "rs00001059": {
+        "variant_index": 1058,
+        "passed_qc": true,
+        "maf": 0.158203,
+        "rejection_reasons": ""
+      }
+    }
+  },
+  "staged_analysis_buffers": {
+    "selected_variant_indices": "selected_variant_indices.npy",
+    "covariates_binary": "analysis_covariates.bin",
+    "covariates_shape": [
+      2048,
+      3
+    ],
+    "covariates_dtype": "float32",
+    "covariate_names": [
+      "cov_continuous_1",
+      "cov_continuous_2",
+      "cov_binary_1"
+    ],
+    "phenotype_continuous_binary": "analysis_phenotype_continuous.bin",
+    "phenotype_continuous_shape": [
+      2048
+    ],
+    "phenotype_continuous_dtype": "float32",
+    "phenotype_binary_binary": "analysis_phenotype_binary.bin",
+    "phenotype_binary_shape": [
+      2048
+    ],
+    "phenotype_binary_dtype": "float32",
+    "genotypes_storage_approach": "streaming_via_selected_indices",
+    "materialized_genotypes_binary": null,
+    "endianness": "little"
+  },
+  "output_reports": {
+    "variant_qc_csv": "variant_qc.csv",
+    "sample_qc_csv": "sample_qc.csv",
+    "preprocessing_manifest_json": "preprocessing_manifest.json"
+  },
+  "pipeline_version": "0.1.0-prompt05"
+}

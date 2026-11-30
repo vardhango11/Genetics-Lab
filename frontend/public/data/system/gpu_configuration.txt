@@ -1,0 +1,32 @@
+=== GPU CONFIGURATION ===
+Date: 2026-11-25T23:06:00+05:30
+
+GPU Model: NVIDIA RTX 2000 Ada Generation
+VRAM Capacity: 16380 MiB (~16 GB GDDR6)
+Compute Capability: 8.9 (sm_89, Ada Lovelace)
+NVIDIA Driver Version: 580.178.04
+Driver Reported CUDA Compatibility: 13.0 (from nvidia-smi; NOT compiler toolkit)
+Installed CUDA Compiler Toolkit (nvcc): Release 12.8, V12.8.93 (Build cuda_12.8.r12.8/compiler.35583870_0)
+TDP / Power Cap: 70 W
+PCI Bus ID: 0000:47:00.0
+ECC Mode: Volatile Uncorr. ECC Off
+
+Confidential Computing Status (nvidia-smi conf-compute):
+  CC State: OFF
+  Multi-GPU Mode: None
+  CPU CC Capabilities: None
+  GPU CC Capabilities: None
+  CC GPUs Ready State: Not Ready
+
+CMake Build Configuration (cuda/build_lab):
+  CMAKE_BUILD_TYPE: Release
+  CMAKE_CUDA_ARCHITECTURES: 89 (sm_89)
+  CMAKE_CUDA_FLAGS_RELEASE: -O3 -DNDEBUG
+  CMAKE_CXX_FLAGS_RELEASE: -O3 -DNDEBUG
+  CMAKE_CXX_COMPILER: /home/cse-sdpl/miniconda3/envs/gwas-cuda/bin/x86_64-conda-linux-gnu-c++
+  Native Binaries: cuda/build_lab/bin/linear_gwas, cuda/build_lab/bin/logistic_gwas
+
+Note on Discrepancy:
+  Several historical markdown documents (e.g. RESULTS_SUMMARY.md) state "CUDA Toolkit 13.3 (nvcc)".
+  Direct verification in this session confirms nvcc 12.8.93 compiled the sm_89 binaries, while
+  nvidia-smi reports driver CUDA compatibility 13.0.

@@ -1,0 +1,133 @@
+{
+  "manifest_version": "1.0",
+  "timestamp_utc": "2026-11-20T17:10:36.384952+00:00",
+  "dataset_id": "synthetic_n2048_m1221_s42",
+  "tier": "10mb",
+  "figures": [
+    {
+      "name": "manhattan_linear.png",
+      "path": "results/figures/manhattan_linear.png",
+      "type": "manhattan",
+      "model": "linear",
+      "sha256": "a91a9bb09cb0480cd09625c4c97ea3c5ba12e4d983ff18f82be86f337c96a43c",
+      "size_bytes": 203316,
+      "metadata": {
+        "output_path": "/home/cse-sdpl/gwas_lab_run/project/results/figures/manhattan_linear.png",
+        "model": "linear",
+        "variants_tested": 1221,
+        "single_chromosome": false,
+        "chromosomes_present": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ],
+        "bonferroni_threshold": 4.3877,
+        "significant_variant_count": 5,
+        "causal_annotated_count": 5,
+        "dpi": 300,
+        "format": "png"
+      }
+    },
+    {
+      "name": "qq_linear.png",
+      "path": "results/figures/qq_linear.png",
+      "type": "qq_plot",
+      "model": "linear",
+      "sha256": "fcf032e2b2318fd04636f1442c74e6ba44e2745d729b7b4bff2e626dd48812dd",
+      "size_bytes": 187307,
+      "metadata": {
+        "output_path": "/home/cse-sdpl/gwas_lab_run/project/results/figures/qq_linear.png",
+        "model": "linear",
+        "variants_tested": 1221,
+        "lambda_gc": 1.037,
+        "confidence_envelope_plotted": true,
+        "max_observed_neglog10_p": 40.9097,
+        "max_expected_neglog10_p": 3.0871,
+        "dpi": 300,
+        "format": "png"
+      }
+    },
+    {
+      "name": "manhattan_logistic.png",
+      "path": "results/figures/manhattan_logistic.png",
+      "type": "manhattan",
+      "model": "logistic",
+      "sha256": "eafd50850bdffbc1a8647ccadb204deb124cab63111a9cc21bc79f7b634fa1bf",
+      "size_bytes": 280210,
+      "metadata": {
+        "output_path": "/home/cse-sdpl/gwas_lab_run/project/results/figures/manhattan_logistic.png",
+        "model": "logistic",
+        "variants_tested": 1221,
+        "single_chromosome": false,
+        "chromosomes_present": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ],
+        "bonferroni_threshold": 4.3877,
+        "significant_variant_count": 4,
+        "causal_annotated_count": 5,
+        "dpi": 300,
+        "format": "png"
+      }
+    },
+    {
+      "name": "qq_logistic.png",
+      "path": "results/figures/qq_logistic.png",
+      "type": "qq_plot",
+      "model": "logistic",
+      "sha256": "47ca662cccf9e863dc278068e6affb719aee575d89bc0a8993a6478fe2961442",
+      "size_bytes": 214601,
+      "metadata": {
+        "output_path": "/home/cse-sdpl/gwas_lab_run/project/results/figures/qq_logistic.png",
+        "model": "logistic",
+        "variants_tested": 1221,
+        "lambda_gc": 1.0811,
+        "confidence_envelope_plotted": true,
+        "max_observed_neglog10_p": 10.9036,
+        "max_expected_neglog10_p": 3.0871,
+        "dpi": 300,
+        "format": "png"
+      }
+    }
+  ],
+  "summary_file": "results/figures/statistical_summary.json"
+}

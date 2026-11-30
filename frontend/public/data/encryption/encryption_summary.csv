@@ -1,0 +1,5 @@
+tier,plaintext_bytes,repetitions,mean_encrypt_ms,mean_decrypt_ms,mean_encrypt_mb_s,mean_decrypt_mb_s,sha256_verified,classification,evidence_source
+10mb,10002432,3,17.11,18.1,584.82,604.79,True,historical,evidence/06_encryption/encryption_benchmark.csv
+100mb,99999744,3,130.95,90.41,763.92,1112.56,True,historical,evidence/06_encryption/encryption_benchmark.csv
+250mb,250003456,3,268.92,179.61,962.31,1424.76,True,historical,evidence/06_encryption/encryption_benchmark.csv
+1gb,999997440,3,1647.22,594.49,741.94,1685.32,True,historical,evidence/06_encryption/encryption_benchmark.csv

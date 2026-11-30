@@ -1,0 +1,16 @@
+{
+  "dataset_id": "synthetic_10mb_verify",
+  "samples": 2048,
+  "variants": 1221,
+  "plaintext_both_ms": 800.875,
+  "package_encrypt_ms": 36.301,
+  "encrypted_workflow_both_ms": 751.406,
+  "workflow_overhead_pct": -6.18,
+  "package_verified": true,
+  "linear_exact_match": true,
+  "logistic_exact_match": true,
+  "tamper_rejected": true,
+  "tamper_exception": "TamperError",
+  "staging_cleanup_empty": true,
+  "leftover_staging_count": 0
+}

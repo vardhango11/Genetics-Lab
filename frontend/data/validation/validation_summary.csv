@@ -1,0 +1,13 @@
+tier,model,evaluated_variants,causal_evaluated,non_causal_evaluated,passed,failed,max_abs_beta_err,max_abs_se_err,max_p_log_diff,classification,evidence_source
+10mb,linear,25,5,20,25,0,4.282e-12,4.884e-13,1.953e-11,historical,evidence/05_validation/historical/validation_results.csv
+10mb,logistic,25,5,20,25,0,1.769e-09,4.528e-06,2.863e-04,historical,evidence/05_validation/historical/validation_results.csv
+4gb,linear,15,5,10,15,0,4.677e-12,4.613e-13,1.875e-11,new_experiment,evidence/05_validation/new_experiments/4gb_concordance.csv
+4gb,logistic,15,5,10,15,0,4.439e-12,3.353e-08,1.464e-05,new_experiment,evidence/05_validation/new_experiments/4gb_concordance.csv
+16gb,linear,15,5,10,15,0,3.390e-12,4.674e-13,1.565e-11,new_experiment,evidence/05_validation/new_experiments/16gb_concordance.csv
+16gb,logistic,15,5,10,15,0,3.936e-12,3.036e-08,1.284e-05,new_experiment,evidence/05_validation/new_experiments/16gb_concordance.csv
+32gb,linear,15,5,10,15,0,4.416e-12,4.891e-13,9.877e-12,new_experiment,evidence/05_validation/new_experiments/32gb_concordance.csv
+32gb,logistic,15,5,10,15,0,4.964e-12,1.726e-08,1.073e-05,new_experiment,evidence/05_validation/new_experiments/32gb_concordance.csv
+10gb,linear,15,5,10,15,0,4.48e-12,4.98e-13,unavailable,historical_extracted_log,evidence/10_logs/experiments_large_sustained.log
+10gb,logistic,15,5,10,15,0,3.51e-12,3.14e-08,unavailable,historical_extracted_log,evidence/10_logs/experiments_large_sustained.log
+50gb,linear,15,5,10,15,0,3.85e-12,4.51e-13,unavailable,historical_extracted_log,evidence/10_logs/experiments_large_sustained.log
+50gb,logistic,15,5,10,15,0,5.17e-12,3.12e-08,unavailable,historical_extracted_log,evidence/10_logs/experiments_large_sustained.log

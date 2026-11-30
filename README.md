@@ -137,7 +137,7 @@ The distributed genomic association architecture builds upon:
 ---
 
 ## Group:
-123cs0011 Ankit Kumar
-123cs0058 G. V. Sai Srivardhan
-123cs0065 S. Harish
-123ec0015 B. Naga Praveen
+- 123cs0011 Ankit Kumar
+- 123cs0058 G. V. Sai Srivardhan
+- 123cs0065 S. Harish
+- 123ec0015 B. Naga Praveen
